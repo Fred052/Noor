@@ -16,10 +16,9 @@ final class QuranCoordinator: Coordinator {
     }
     
     func start() {
-        navigationController.navigationBar.prefersLargeTitles = true
-        
-        let viewModel = QuranViewModel(manager: SurahManager())
-        let controller = QuranController(viewModel: viewModel)
+        navigationController.navigationBar.prefersLargeTitles = true        
+//        let viewModel = QuranViewModel(manager: SurahManager())
+        let controller = QuranController(viewModel: .init(manager: SurahManager()))
         navigationController.setViewControllers([controller], animated: false)
     }
 }

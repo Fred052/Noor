@@ -9,10 +9,6 @@ import UIKit
 
 final class MainTabBarController: UITabBarController {
 
-    private var homeCoordinator: HomeCoordinator?
-    private var profileCoordinator: ProfileCoordinator?
-    private var quranCoordinator: QuranCoordinator?
-
     override func viewDidLoad() {
         super.viewDidLoad()
         configureTabBar()
@@ -83,17 +79,14 @@ final class MainTabBarController: UITabBarController {
         let homeNavigation = makeNavigationController(title: "Home", icon: "tabHome")
         let coordinator = HomeCoordinator(navigationController: homeNavigation)
         coordinator.start()
-        homeCoordinator = coordinator
         
         let profileNavigation = makeNavigationController(title: "Profile", icon: "tabProfile")
         let profileCoordinator = ProfileCoordinator(navigationController: profileNavigation)
         profileCoordinator.start()
-        self.profileCoordinator = profileCoordinator
         
         let quranNavigation = makeNavigationController(title: "Quran", icon: "tabQuran", hideNavigationBar: false)
         let quranCoordinator = QuranCoordinator(navigationController: quranNavigation)
         quranCoordinator.start()
-        self.quranCoordinator = quranCoordinator
         
         viewControllers = [
             homeNavigation,
